@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Good Egg Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--green:#173f32;
+--dark:#102c23;
+--cream:#f8f5e9;
+--yellow:#f5c84b;
+--orange:#e77e43;
+--white:#fffefa;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--green);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Outfit',sans-serif}
+a{text-decoration:none;color:inherit}
+
+nav{height:85px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:var(--cream);position:sticky;top:0;z-index:1000;transition:.3s}
+nav.scrolled{box-shadow:0 5px 25px #173f3212}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:35px;align-items:center}
+.nav-links a{font-size:13px;font-weight:700;transition:.2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-cta{background:var(--green);color:white;padding:14px 23px;border-radius:40px;font-size:13px;font-weight:700;transition:.3s}
+.nav-cta:hover{background:var(--orange);transform:translateY(-3px)}
+.menu-toggle{display:none;border:none;background:none;color:var(--green);font-size:27px;cursor:pointer}
+
+.hero{min-height:690px;padding:65px 7% 90px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;background:#f5c84b30;right:-160px;top:20px;z-index:-1}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800;color:var(--orange);margin-bottom:22px}
+.hero h1{font-size:clamp(55px,6vw,88px);line-height:.99;letter-spacing:-4px;max-width:620px;margin-bottom:27px}
+.hero h1 span{color:var(--orange)}
+.hero-description{max-width:440px;font-size:16px;line-height:1.9;color:#61736a;margin-bottom:35px}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.btn{padding:17px 28px;border-radius:40px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:10px;transition:.3s}
+.btn-primary{background:var(--green);color:white}
+.btn-primary:hover{background:var(--orange);transform:translateY(-4px);box-shadow:0 10px 25px #e77e4330}
+.btn-outline{border:1px solid #173f3240}
+.btn-outline:hover{background:var(--yellow);border-color:var(--yellow)}
+.hero-image{width:100%;height:500px;background:#e9e5d5;border-radius:48% 48% 25px 25px;position:relative;display:flex;justify-content:center;align-items:center;border:1px dashed #b8b6a5;animation:float 6s ease-in-out infinite}
+.image-label{color:#999887;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.hero-sticker{position:absolute;bottom:35px;left:-40px;width:125px;height:125px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;text-align:center;font-family:Outfit;font-size:17px;font-weight:800;line-height:1.2;transform:rotate(-12deg)}
+
+.marquee{background:var(--green);color:var(--yellow);overflow:hidden;padding:23px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 25s linear infinite}
+.marquee span{font-family:Outfit;font-size:21px;font-weight:800;padding:0 35px;text-transform:uppercase;letter-spacing:2px}
+
+section{padding:110px 7%}
+.section-heading{max-width:650px;margin-bottom:55px}
+.section-heading h2{font-size:clamp(38px,4vw,59px);letter-spacing:-2px;line-height:1.1;margin-bottom:20px}
+.section-heading p{color:#718076;line-height:1.8;max-width:500px}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.about-image{height:480px;background:#e8e3d4;border-radius:20px;border:1px dashed #b8b6a5;display:flex;justify-content:center;align-items:center}
+.about-content h2{font-size:53px;line-height:1.05;letter-spacing:-2px;margin-bottom:25px}
+.about-content p{line-height:1.9;color:#697a70;margin-bottom:20px;font-size:15px}
+.about-highlight{background:var(--yellow);display:inline-block;padding:13px 19px;border-radius:5px;font-weight:800;font-size:13px;margin-top:10px}
+
+.features{background:var(--green);color:white}
+.features .section-heading p{color:#c0d0c5}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{padding:35px;background:#ffffff0c;border:1px solid #ffffff1b;border-radius:16px;transition:.35s}
+.feature-card:hover{background:var(--yellow);color:var(--green);transform:translateY(-9px)}
+.feature-icon{width:55px;height:55px;border-radius:15px;background:var(--yellow);color:var(--green);display:grid;place-items:center;font-size:25px;margin-bottom:35px}
+.feature-card h3{font-size:23px;margin-bottom:15px}
+.feature-card p{font-size:14px;line-height:1.8;color:#c2d0c6}
+.feature-card:hover p{color:#53675c}
+
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product-card{background:var(--white);border-radius:17px;overflow:hidden;transition:.35s}
+.product-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px #173f3212}
+.product-image{height:270px;background:#e9e5d9;border:1px dashed #b8b6a5;display:flex;align-items:center;justify-content:center;color:#999887;font-size:11px;letter-spacing:2px}
+.product-info{padding:27px}
+.product-info small{color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:10px}
+.product-info h3{font-size:24px;margin:12px 0}
+.product-info p{color:#718076;font-size:13px;line-height:1.8}
+
+.stats{background:var(--yellow);display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:20px;padding:75px 7%}
+.stat h2{font-size:58px;letter-spacing:-3px}
+.stat p{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:2px;margin-top:8px}
+
+.testimonials{background:#eeebdf}
+.quote-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.quote-card{padding:38px;border-radius:16px;background:var(--white)}
+.stars{color:var(--orange);letter-spacing:4px;margin-bottom:20px}
+.quote-card p{font-size:17px;line-height:1.8;margin-bottom:25px}
+.quote-card h4{font-family:Outfit;font-size:15px}
+
+.contact{background:var(--orange);color:white;text-align:center;padding:115px 7%;overflow:hidden}
+.contact h2{font-size:clamp(42px,5vw,70px);line-height:1.05;letter-spacing:-3px;max-width:750px;margin:0 auto 25px}
+.contact p{color:#ffe6d4;margin-bottom:35px;line-height:1.8}
+.contact .btn{background:var(--green);color:white}
+.contact .btn:hover{background:var(--yellow);color:var(--green)}
+
+footer{background:var(--dark);color:white;padding:65px 7% 25px}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:55px}
+.footer-brand{max-width:320px}
+.footer-brand .logo{margin-bottom:20px}
+.footer-brand p{color:#b6c7bc;font-size:13px;line-height:1.8}
+.footer-links h4{font-family:Outfit;margin-bottom:20px}
+.footer-links a{display:block;color:#b6c7bc;margin-bottom:13px;font-size:13px;transition:.2s}
+.footer-links a:hover{color:var(--yellow)}
+.footer-bottom{border-top:1px solid #ffffff20;padding-top:25px;color:#a8b9ae;font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;gap:45px;padding-top:60px}
+.hero-image{height:380px}
+.about{grid-template-columns:1fr;gap:45px}
+.feature-grid,.product-grid{grid-template-columns:1fr 1fr}
+.nav-links{display:none;position:absolute;top:85px;left:0;width:100%;background:var(--cream);padding:30px 7%;flex-direction:column;align-items:flex-start;gap:25px;box-shadow:0 15px 20px #173f3210}
+.nav-links.active{display:flex}
+.menu-toggle{display:block}
+.nav-cta{display:none}
+}
+@media(max-width:550px){
+section{padding:75px 6%}
+nav{padding:0 6%}
+.hero{padding:50px 6% 75px}
+.hero h1{font-size:58px}
+.hero-image{height:320px}
+.feature-grid,.product-grid,.quote-grid{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr;gap:40px}
+.about-content h2{font-size:43px}
+.footer-bottom{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<a href="#" class="logo">THE GOOD <span>EGG.</span></a>
+<div class="nav-links" id="navLinks">
+<a href="#home">HOME</a>
+<a href="#about">OUR STORY</a>
+<a href="#features">WHY US</a>
+<a href="#products">OUR CHICKENS</a>
+<a href="#contact">CONTACT</a>
+</div>
+<a href="#contact" class="nav-cta">GET IN TOUCH ↗</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</nav>
+
+<header class="hero" id="home">
+<div class="hero-content reveal">
+<div class="eyebrow">GOOD CHICKENS. GOOD EGGS. GOOD LIFE.</div>
+<h1>A little more <span>cluck.</span> A lot more good.</h1>
+<p class="hero-description">Welcome to a better kind of chicken company. Passionate about quality, dedicated to happy hens, and bringing a little farm goodness to everyday life.</p>
+<div class="hero-buttons">
+<a href="#about" class="btn btn-primary">DISCOVER OUR STORY ↗</a>
+<a href="#products" class="btn btn-outline">EXPLORE MORE</a>
+</div>
+</div>
+<div class="hero-image">
+<span class="image-label">YOUR HERO IMAGE HERE</span>
+<div class="hero-sticker">FARM<br>FRESH<br>GOODNESS</div>
+</div>
+</header>
+
+<div class="marquee">
+<div class="marquee-track">
+<span>HAPPY HENS ✳ GOOD EGGS ✳ FARM LIFE ✳ FRESH EVERY DAY ✳</span>
+<span>HAPPY HENS ✳ GOOD EGGS ✳ FARM LIFE ✳ FRESH EVERY DAY ✳</span>
+</div>
+</div>
+
+<section id="about" class="about">
+<div class="about-image reveal"><span class="image-label">YOUR FARM IMAGE HERE</span></div>
+<div class="about-content reveal">
+<div class="eyebrow">A LITTLE ABOUT US</div>
+<h2>More than just a chicken <span style="color:var(--orange)">business.</span></h2>
+<p>We believe good things start with good care. From the way we raise our chickens to the quality we deliver, everything we do comes back to one simple idea: doing things properly.</p>
+<p>Whether you're here for our chickens, our eggs, or simply a bit of farm inspiration, we're glad you've stopped by.</p>
+<span class="about-highlight">GOOD FROM THE GROUND UP.</span>
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="section-heading reveal">
+<div class="eyebrow" style="color:var(--yellow)">WHAT MAKES US DIFFERENT</div>
+<h2>It's the little things that make a big difference.</h2>
+<p>We put thought into every part of what we do. Because quality isn't just something you say. It's something you show.</p>
+</div>
+<div class="feature-grid">
+<div class="feature-card reveal"><div class="feature-icon">✳</div><h3>Quality First</h3><p>We believe in doing things properly, maintaining high standards and never cutting corners.</p></div>
+<div class="feature-card reveal"><div class="feature-icon">♡</div><h3>Care That Counts</h3><p>Good farming starts with looking after our animals and taking pride in everything we do.</p></div>
+<div class="feature-card reveal"><div class="feature-icon">✦</div><h3>Farm Fresh</h3><p>A passion for fresh, quality products and a commitment to making every experience a good one.</p></div>
+</div>
+</section>
+
+<section id="products">
+<div class="section-heading reveal">
+<div class="eyebrow">WHAT WE DO</div>
+<h2>Meet the good stuff.</h2>
+<p>From the farm to the everyday, here's a little look at what we're all about.</p>
+</div>
+<div class="product-grid">
+<article class="product-card reveal"><div class="product-image">IMAGE PLACEHOLDER</div><div class="product-info"><small>01 / THE BIRDS</small><h3>Our Chickens</h3><p>Get to know our feathered friends and discover what makes them special.</p></div></article>
+<article class="product-card reveal"><div class="product-image">IMAGE PLACEHOLDER</div><div class="product-info"><small>02 / FARM FRESH</small><h3>Our Eggs</h3><p>Fresh goodness, straight from the farm. Simple, delicious and naturally wonderful.</p></div></article>
+<article class="product-card reveal"><div class="product-image">IMAGE PLACEHOLDER</div><div class="product-info"><small>03 / FARM LIFE</small><h3>Life on the Farm</h3><p>A little behind-the-scenes look at the people, places and passion behind our farm.</p></div></article>
+</div>
+</section>
+
+<div class="stats">
+<div class="stat reveal"><h2>100%</h2><p>Passion for farming</p></div>
+<div class="stat reveal"><h2>365</h2><p>Days of dedication</p></div>
+<div class="stat reveal"><h2>∞</h2><p>Reasons to love chickens</p></div>
+</div>
+
+<section class="testimonials">
+<div class="section-heading reveal">
+<div class="eyebrow">KIND WORDS</div>
+<h2>Don't just take our word for it.</h2>
+<p>Good things are even better when they're shared.</p>
+</div>
+<div class="quote-grid">
+<div class="quote-card reveal"><div class="stars">★★★★★</div><p>"Add a genuine customer review here. It's always lovely hearing what people think about the farm."</p><h4>— CUSTOMER NAME</h4></div>
+<div class="quote-card reveal"><div class="stars">★★★★★</div><p>"Add another customer review here. A few honest words from happy customers go a long way."</p><h4>— CUSTOMER NAME</h4></div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="eyebrow" style="color:var(--yellow)">LET'S TALK CHICKENS</div>
+<h2>Got a question? We're all ears.</h2>
+<p>We'd love to hear from you. Get in touch and let's have a chat.</p>
+<a href="mailto:hello@thegoodegg.co.nz" class="btn">SAY HELLO ↗</a>
+</section>
+
+<footer>
+<div class="footer-top">
+<div class="footer-brand">
+<div class="logo">THE GOOD <span style="color:var(--yellow)">EGG.</span></div>
+<p>Good chickens. Good eggs. Good life. A little bit of farm goodness, every single day.</p>
+</div>
+<div class="footer-links">
+<h4>EXPLORE</h4>
+<a href="#home">Home</a>
+<a href="#about">Our Story</a>
+<a href="#features">Why Us</a>
+<a href="#products">Our Chickens</a>
+</div>
+<div class="footer-links">
+<h4>GET IN TOUCH</h4>
+<a href="#contact">Contact Us</a>
+<a href="mailto:hello@thegoodegg.co.nz">Email Us</a>
+<a href="#contact">Enquiries</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 THE GOOD EGG CO. ALL RIGHTS RESERVED.</span>
+<span>MADE WITH A LITTLE FARM LOVE. ✳</span>
+</div>
+</footer>
+
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+navbar.classList.toggle('scrolled',window.scrollY>30);
+});
+
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+
+menuToggle.addEventListener('click',()=>{
+const open=navLinks.classList.toggle('active');
+menuToggle.textContent=open?'✕':'☰';
+menuToggle.setAttribute('aria-expanded',open);
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+link.addEventListener('click',()=>{
+navLinks.classList.remove('active');
+menuToggle.textContent='☰';
+menuToggle.setAttribute('aria-expanded','false');
+});
+});
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(element=>{
+observer.observe(element);
+});
+</script>
+
+</body>
+</html>
